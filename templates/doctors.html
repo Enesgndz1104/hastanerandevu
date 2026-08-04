@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Doktorlar - Hastane Randevu Sistemi{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Doktorlar</h2>
+  <form method="POST" class="grid" style="grid-template-columns:1fr 1fr auto; align-items:end;">
+    <label>İsim*
+      <input type="text" name="name" placeholder="Dr. Ad Soyad" required>
+    </label>
+    <label>Bölüm*
+      <input type="text" name="department" placeholder="Kardiyoloji" required>
+    </label>
+    <button class="btn" type="submit">Ekle</button>
+  </form>
+  <div class="table-wrap" style="margin-top:1rem;">
+    <table>
+      <thead>
+        <tr><th>ID</th><th>İsim</th><th>Bölüm</th></tr>
+      </thead>
+      <tbody>
+        {% for d in doctors %}
+          <tr><td>{{ d.id }}</td><td>{{ d.name }}</td><td>{{ d.department }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Randevular - Hastane Randevu Sistemi{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Tüm Randevular</h2>
+  {% if appointments %}
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Tarih</th>
+          <th>Saat</th>
+          <th>Doktor</th>
+          <th>Bölüm</th>
+          <th>Hasta</th>
+          <th>E-posta</th>
+          <th>Telefon</th>
+          <th>İşlem</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in appointments %}
+        <tr>
+          <td>{{ a.date }}</td>
+          <td>{{ a.time }}</td>
+          <td>{{ a.doctor_name }}</td>
+          <td>{{ a.department }}</td>
+          <td>{{ a.patient_name }}</td>
+          <td>{{ a.email }}</td>
+          <td>{{ a.phone }}</td>
+          <td>
+            <form method="POST" action="{{ url_for('delete_appointment', aid=a.id) }}" onsubmit="return confirm('Silinsin mi?');">
+              <button class="btn danger" type="submit">Sil</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p>Henüz randevu yok.</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Randevu Al - Hastane Randevu Sistemi{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Randevu Al</h2>
+  <form method="POST" action="{{ url_for('book') }}" id="booking-form">
+    <div class="grid">
+      <label>Ad Soyad*
+        <input type="text" name="patient_name" required placeholder="Adınız Soyadınız">
+      </label>
+      <label>E-posta
+        <input type="email" name="email" placeholder="ornek@mail.com">
+      </label>
+      <label>Telefon
+        <input type="tel" name="phone" placeholder="05xx xxx xx xx">
+      </label>
+      <label>Doktor*
+        <select name="doctor_id" id="doctor" required>
+          <option value="">Seçiniz</option>
+          {% for d in doctors %}
+            <option value="{{ d.id }}">{{ d.department }} - {{ d.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Tarih*
+        <input type="date" name="date" id="date" min="{{ today }}" required>
+      </label>
+      <label>Saat*
+        <select name="time" id="time" required disabled>
+          <option value="">Önce doktor ve tarih seçin</option>
+        </select>
+      </label>
+    </div>
+    <button class="btn" type="submit">Randevu Oluştur</button>
+  </form>
+</section>
+<section class="card subtle">
+  <h3>Nasıl çalışır?</h3>
+  <ol>
+    <li>Doktor ve tarihi seçin. Boş saatler otomatik listelenir.</li>
+    <li>Bilgilerinizi girip randevuyu onaylayın.</li>
+    <li>Randevular sayfasından tüm kayıtları görebilir/silebilirsiniz.</li>
+  </ol>
+</section>
+{% endblock %}
